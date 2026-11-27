@@ -1,0 +1,647 @@
+/* =========================================================
+   高校就业信息与去向分析平台 - 全站响应式样式
+   断点：1024px（平板横屏）/ 860px（移动端导航）/ 600px / 440px
+   ========================================================= */
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --primary-deep: #172554;
+  --accent: #0d9488;
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --text-light: #94a3b8;
+  --bg-page: #f1f5f9;
+  --bg-card: #ffffff;
+  --border: #e2e8f0;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, .08), 0 4px 14px rgba(15, 23, 42, .05);
+  --shadow-hover: 0 6px 22px rgba(37, 99, 235, .16);
+  --header-h: 64px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  font-size: clamp(14px, 1vw + 10px, 16px);
+}
+
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button, select, input { font: inherit; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 24px);
+}
+
+/* ================= 顶部导航 ================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.brand-text small {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.site-nav { display: flex; align-items: center; gap: 4px; }
+
+.site-nav a {
+  padding: 8px 13px;
+  border-radius: 8px;
+  color: var(--text-sub);
+  font-size: 15px;
+  transition: all .2s;
+  white-space: nowrap;
+}
+
+.site-nav a:hover { color: var(--primary); background: #eff6ff; }
+.site-nav a.active { color: #fff; background: var(--primary); font-weight: 500; }
+
+/* 移动端汉堡按钮（默认隐藏） */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text-main);
+  transition: transform .25s, opacity .25s;
+}
+
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ================= Hero（首页） ================= */
+.hero {
+  background:
+    radial-gradient(600px 300px at 85% -10%, rgba(13, 148, 136, .35), transparent),
+    radial-gradient(500px 260px at 10% 110%, rgba(37, 99, 235, .5), transparent),
+    linear-gradient(135deg, var(--primary-deep), var(--primary) 60%, #3b82f6);
+  color: #fff;
+  padding: clamp(48px, 9vw, 96px) 0;
+  overflow: hidden;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .25);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(26px, 5vw, 46px);
+  line-height: 1.25;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.hero-sub {
+  max-width: 640px;
+  color: rgba(255, 255, 255, .82);
+  font-size: clamp(14px, 1.6vw, 17px);
+  margin-bottom: 26px;
+}
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+
+.btn {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s, background .2s;
+  border: 1px solid transparent;
+}
+
+.btn:active { transform: scale(.97); }
+.btn-light { background: #fff; color: var(--primary-dark); }
+.btn-light:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, .18); transform: translateY(-2px); }
+.btn-outline { border-color: rgba(255, 255, 255, .55); color: #fff; }
+.btn-outline:hover { background: rgba(255, 255, 255, .12); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-ghost { background: #eef2ff; color: var(--primary-dark); }
+.btn-ghost:hover { background: #e0e7ff; }
+
+.hero-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.hero-chips span {
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .2);
+  font-size: 14px;
+}
+
+/* ================= 页面标题条（内页） ================= */
+.page-banner {
+  background: linear-gradient(120deg, var(--primary-deep), var(--primary));
+  color: #fff;
+  padding: clamp(26px, 5vw, 44px) 0;
+}
+
+.page-banner h1 { font-size: clamp(20px, 3.4vw, 30px); margin-bottom: 6px; }
+.page-banner p { color: rgba(255, 255, 255, .8); font-size: 14px; }
+
+/* ================= 筛选栏 ================= */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: -22px;
+  position: relative;
+  z-index: 5;
+}
+
+.filter-item { display: flex; flex-direction: column; gap: 5px; }
+
+.filter-item label {
+  font-size: 12px;
+  color: var(--text-sub);
+  font-weight: 500;
+}
+
+/* Element Plus 选择器适配：与全站卡片风格统一 */
+.filter-item .el-select {
+  box-shadow: var(--shadow);
+}
+
+.filter-item .el-select .el-select__wrapper {
+  border-radius: 10px;
+}
+
+.filter-note {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-note::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+  flex: none;
+}
+
+/* ================= 指标卡片 ================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 2vw, 20px);
+  margin: 22px 0;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+
+.stat-label { font-size: 13px; color: var(--text-sub); }
+
+.stat-value {
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 700;
+  color: var(--primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value small { font-size: 13px; font-weight: 500; color: var(--text-light); margin-left: 4px; }
+
+.stat-delta { font-size: 12px; color: var(--accent); }
+.stat-delta.down { color: var(--danger); }
+
+/* ================= 区块与图表 ================= */
+.section { margin: clamp(24px, 4vw, 40px) 0; }
+
+.section-head { margin-bottom: 16px; }
+
+.section-head h2 {
+  font-size: clamp(17px, 2.2vw, 22px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-head h2::before {
+  content: "";
+  width: 4px;
+  height: 1.1em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+  flex: none;
+}
+
+.section-head p { font-size: 13px; color: var(--text-light); margin-top: 2px; padding-left: 14px; }
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  padding: clamp(14px, 2vw, 20px);
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.card-desc { font-size: 12px; color: var(--text-light); margin-bottom: 8px; }
+
+.chart { width: 100%; height: 340px; }
+.chart-sm { height: 300px; }
+.chart-lg { height: 400px; }
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 2vw, 20px);
+}
+
+.chart-grid .span-2 { grid-column: span 2; }
+
+/* ================= 洞察卡片 ================= */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 2vw, 18px);
+}
+
+.insight-card {
+  background: linear-gradient(160deg, #eff6ff, #fff 55%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+
+.insight-card h3 { font-size: 15px; margin-bottom: 6px; color: var(--primary-dark); }
+.insight-card p { font-size: 13px; color: var(--text-sub); }
+.insight-card strong { color: var(--primary); }
+
+/* ================= 排行列表（深造去向等） ================= */
+.rank-list { display: flex; flex-direction: column; gap: 10px; }
+
+.rank-item {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.rank-no {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  background: #eff6ff;
+  color: var(--primary);
+}
+
+.rank-item:nth-child(-n+3) .rank-no { background: var(--primary); color: #fff; }
+
+.rank-name { color: var(--text-main); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.rank-track {
+  grid-column: 2 / 4;
+  height: 6px;
+  border-radius: 3px;
+  background: #eef2f7;
+  overflow: hidden;
+}
+
+.rank-bar {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.rank-val { font-size: 13px; color: var(--text-sub); font-variant-numeric: tabular-nums; }
+
+/* ================= 雇主标签 ================= */
+.employer-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.employer-chips span {
+  padding: 9px 18px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--text-sub);
+  transition: all .2s;
+  cursor: default;
+}
+
+.employer-chips span:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #eff6ff;
+  transform: translateY(-2px);
+}
+
+/* ================= 招聘信息 ================= */
+.jobs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+/* Element Plus 输入框 / 选择器适配 */
+.jobs-toolbar .el-input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.jobs-toolbar .el-input .el-input__wrapper,
+.jobs-toolbar .el-select .el-select__wrapper {
+  border-radius: 10px;
+}
+
+.jobs-count { font-size: 13px; color: var(--text-sub); }
+
+.jobs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(12px, 2vw, 18px);
+}
+
+.job-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.job-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: #bfdbfe;
+}
+
+.job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+
+.job-top h3 {
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job-salary {
+  color: var(--warn);
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.job-company { font-size: 13px; color: var(--text-sub); }
+
+.job-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.job-tags span {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: var(--text-sub);
+}
+
+.job-tags span.hot { background: #fff7ed; color: #c2410c; }
+
+.job-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-light);
+  border-top: 1px dashed var(--border);
+  padding-top: 10px;
+  margin-top: auto;
+}
+
+.job-apply { color: var(--primary); font-weight: 500; }
+
+.jobs-empty {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-light);
+  grid-column: 1 / -1;
+}
+
+/* ================= 数据说明 ================= */
+.data-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 13px;
+  margin: 26px 0;
+}
+
+/* ================= 页脚 ================= */
+.site-footer {
+  margin-top: clamp(30px, 5vw, 56px);
+  background: var(--primary-deep);
+  color: #cbd5e1;
+  padding: clamp(30px, 5vw, 48px) 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.4fr;
+  gap: clamp(20px, 4vw, 40px);
+  padding-bottom: 30px;
+}
+
+.footer-grid h3 { color: #fff; font-size: 17px; margin-bottom: 10px; }
+.footer-grid h4 { color: #fff; font-size: 14px; margin-bottom: 10px; }
+.footer-grid p { font-size: 13px; line-height: 1.8; }
+.footer-grid ul li { margin-bottom: 6px; }
+.footer-grid ul a { font-size: 13px; color: #94a3b8; transition: color .2s; }
+.footer-grid ul a:hover { color: #fff; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(148, 163, 184, .2);
+  padding: 16px 0;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* =========================================================
+   响应式断点
+   ========================================================= */
+
+/* ---- ≤1024px：平板横屏 ---- */
+@media (max-width: 1024px) {
+  .site-nav a { padding: 8px 9px; font-size: 14px; }
+  .brand-text small { display: none; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .insight-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- ≤860px：移动端导航 ---- */
+@media (max-width: 860px) {
+  .nav-toggle { display: flex; }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, .12);
+    padding: 10px 14px 14px;
+    gap: 4px;
+  }
+
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: 12px 14px; font-size: 15px; border-radius: 10px; }
+  .site-nav a.active { background: #eff6ff; color: var(--primary); }
+
+  .chart-grid { grid-template-columns: 1fr; }
+  .chart-grid .span-2 { grid-column: span 1; }
+  .chart { height: 300px; }
+  .chart-lg { height: 340px; }
+  .insight-grid { grid-template-columns: 1fr; }
+  .filter-note { margin-left: 0; flex-basis: 100%; }
+}
+
+/* ---- ≤600px：大屏手机 ---- */
+@media (max-width: 600px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 14px 16px; }
+  .jobs-grid { grid-template-columns: 1fr; }
+  .jobs-toolbar .el-select { flex: 1 1 45%; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .filter-item { width: 100%; }
+  .filter-item { flex: 1 1 46%; }
+  .jobs-toolbar .el-select { width: 100% !important; }
+  .filter-note { order: 9; }
+  .page-banner { text-align: left; }
+  .hero-actions .btn { flex: 1 1 auto; text-align: center; }
+}
+
+/* ---- ≤440px：小屏手机 ---- */
+@media (max-width: 440px) {
+  .brand-text { font-size: 15px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stat-value { font-size: 20px; }
+  .chart { height: 260px; }
+  .job-top { flex-direction: column; gap: 2px; }
+  .hero-chips span { flex: 1 1 100%; text-align: center; }
+}
+
+/* 动画 */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.section { animation: fadeUp .5s ease both; }
