@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>低保真原型图 · 高校就业信息与去向分析平台</title>
+  <style>
+    /* 低保真线框原型：灰阶占位块表示内容区域 */
+    body { font-family: "Microsoft YaHei", sans-serif; background: #e9ecef; color: #333; margin: 0; padding: 24px; }
+    h1 { font-size: 22px; }
+    .hint { font-size: 13px; color: #666; margin-bottom: 24px; }
+    .frame { background: #fff; border: 2px solid #495057; border-radius: 8px; padding: 14px; margin-bottom: 28px; max-width: 900px; }
+    .frame-title { font-weight: bold; font-size: 14px; margin-bottom: 10px; color: #212529; }
+    .bar { background: #ced4da; border: 1px solid #868e96; border-radius: 4px; text-align: center; font-size: 12px; color: #343a40; padding: 6px; margin-bottom: 8px; }
+    .row { display: flex; gap: 8px; }
+    .row > div { flex: 1; }
+    .box { background: #dee2e6; border: 1px dashed #868e96; border-radius: 4px; height: 60px; display: grid; place-items: center; font-size: 12px; color: #495057; margin-bottom: 8px; }
+    .box.tall { height: 180px; }
+    .box.chart { background: repeating-linear-gradient(45deg, #e9ecef, #e9ecef 8px, #dee2e6 8px, #dee2e6 16px); }
+    .nav-items { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-items span { background: #f1f3f5; border: 1px solid #adb5bd; border-radius: 4px; padding: 3px 8px; font-size: 11px; }
+    .mobile { max-width: 375px; }
+    .hamburger { width: 24px; height: 16px; border-top: 2px solid #495057; border-bottom: 2px solid #495057; position: relative; }
+    .hamburger::after { content: ""; position: absolute; top: 5px; left: 0; right: 0; border-top: 2px solid #495057; }
+  </style>
+</head>
+<body>
+  <h1>低保真原型图</h1>
+  <p class="hint">命题五：高校学生就业信息与去向分析平台 · 桌面端 6 页 + 移动端适配示意。灰阶占位块表示图表 / 内容区域。</p>
+
+  <div class="frame">
+    <div class="frame-title">P1 首页（桌面）</div>
+    <div class="bar">顶部导航：Logo | 首页 · 就业去向 · 行业分布 · 薪资水平 · 地域流向 · 企业类型 · 招聘信息</div>
+    <div class="box tall" style="height:90px">Hero 区：主标题 + 副标题 + 两个按钮 + 数据亮点标签</div>
+    <div class="bar" style="width:55%">筛选栏：毕业年份 ▾ ＋ 学院 ▾</div>
+    <div class="row">
+      <div class="box">指标卡：毕业生总数</div>
+      <div class="box">指标卡：去向落实率</div>
+      <div class="box">指标卡：平均起薪</div>
+      <div class="box">指标卡：深造率</div>
+    </div>
+    <div class="box chart tall">图表 1：近五年落实率 + 起薪 双轴折线图</div>
+    <div class="row">
+      <div class="box chart tall">图表 2：去向构成环形图</div>
+      <div class="box chart tall">图表 3：热门行业 TOP6 条形图</div>
+    </div>
+    <div class="row">
+      <div class="box">招聘卡片</div>
+      <div class="box">招聘卡片</div>
+      <div class="box">招聘卡片</div>
+      <div class="box">招聘卡片</div>
+    </div>
+    <div class="bar">页脚：平台简介 | 快速导航 | 数据说明</div>
+  </div>
+
+  <div class="frame">
+    <div class="frame-title">P2-P5 分析页（就业去向 / 行业分布 / 薪资水平 / 地域流向 / 企业类型，统一模板）</div>
+    <div class="bar">页面横幅：标题 + 副标题</div>
+    <div class="bar" style="width:55%">筛选栏（全局联动）</div>
+    <div class="row">
+      <div class="box">指标卡 ×4</div>
+    </div>
+    <div class="row">
+      <div class="box chart tall">主图表 A（柱 / 饼 / 折线）</div>
+      <div class="box chart tall">主图表 B</div>
+    </div>
+    <div class="box chart">全宽主图表（堆叠对比 / 趋势）</div>
+    <div class="row">
+      <div class="box">核心洞察卡片 ×3</div>
+    </div>
+  </div>
+
+  <div class="frame">
+    <div class="frame-title">P6 招聘信息（桌面）</div>
+    <div class="bar">页面横幅：招聘信息</div>
+    <div class="bar">搜索框（关键词）＋ 行业 ▾ ＋ 城市 ▾ ＋ 类型 ▾ ＋ 重置按钮 ｜ 共 N 条</div>
+    <div class="row">
+      <div class="box tall">职位卡：名称 / 薪资 / 公司 / 标签 / 日期</div>
+      <div class="box tall">职位卡</div>
+      <div class="box tall">职位卡</div>
+    </div>
+  </div>
+
+  <div class="frame mobile">
+    <div class="frame-title">移动端适配示意（≤860px）</div>
+    <div class="bar">Logo 就业洞察 &nbsp;&nbsp;&nbsp;&nbsp; ☰（汉堡按钮）</div>
+    <div class="box" style="height:40px">点击 ☰ 展开：抽屉式导航（7 个链接纵向排列）</div>
+    <div class="row" style="flex-wrap: wrap">
+      <div class="box" style="flex: 1 1 46%">指标卡</div>
+      <div class="box" style="flex: 1 1 46%">指标卡</div>
+      <div class="box" style="flex: 1 1 46%">指标卡</div>
+      <div class="box" style="flex: 1 1 46%">指标卡</div>
+    </div>
+    <div class="box chart tall">图表全宽单栏堆叠</div>
+    <div class="bar">筛选器换行全宽</div>
+    <div class="box tall">招聘卡片单列</div>
+  </div>
+</body>
+</html>
