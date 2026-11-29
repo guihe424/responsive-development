@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统功能结构图（黑白版） · 高校就业信息与去向分析平台</title>
+  <style>
+    /* 黑白版功能结构图：仿经典论文组织结构图样式
+       顶部通栏根节点 → 横排模块 → 竖排文字功能点，黑色正交连线 */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #fff;
+      color: #000;
+      font-family: "SimHei", "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px 12px 60px;
+    }
+    .diagram { width: 100%; max-width: 1180px; }
+    .diagram-title {
+      text-align: center; font-size: 15px; font-weight: bold;
+      margin-bottom: 26px; letter-spacing: 2px;
+    }
+
+    .tree ul {
+      display: flex; justify-content: center;
+      list-style: none; position: relative;
+    }
+    /* 第一层连接：根节点 → 模块（仅竖线 + 横向总线） */
+    .tree > ul { padding-top: 14px; }
+    .tree > ul::before {
+      content: ""; position: absolute; top: 0; left: 50%;
+      border-left: 1.5px solid #000; height: 14px;
+    }
+    /* 模块层与功能点层之间的通用连线 */
+    .tree ul ul { padding-top: 14px; }
+    .tree ul ul::before {
+      content: ""; position: absolute; top: 0; left: 50%;
+      border-left: 1.5px solid #000; height: 14px;
+    }
+    .tree li {
+      position: relative; padding: 14px 3px 0;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .tree li::before, .tree li::after {
+      content: ""; position: absolute; top: 0; right: 50%;
+      width: 50%; height: 14px;
+      border-top: 1.5px solid #000;
+    }
+    .tree li::after { right: auto; left: 50%; border-left: 1.5px solid #000; }
+    .tree li:only-child::before, .tree li:only-child::after { display: none; }
+    .tree li:only-child { padding-top: 14px; }
+    .tree li:first-child::before, .tree li:last-child::after { border-top: 0 none; }
+    .tree li:last-child::before { border-right: 1.5px solid #000; }
+    .tree li:first-child::after { border-left: 1.5px solid #000; }
+    /* 顶层（模块行）的竖线从总线接下 */
+    .tree > ul > li::after { border-left: 1.5px solid #000; }
+
+    /* 节点样式 */
+    .node-root {
+      border: 1.8px solid #000; background: #fff;
+      padding: 10px 60px; font-size: 16px; font-weight: bold;
+      letter-spacing: 2px; white-space: nowrap;
+    }
+    .node-module {
+      border: 1.5px solid #000; background: #fff;
+      padding: 8px 14px; font-size: 14px; font-weight: bold;
+      white-space: nowrap;
+    }
+    .node-leaf {
+      border: 1.2px solid #000; background: #fff;
+      padding: 8px 3px; font-size: 12px;
+      writing-mode: vertical-rl; text-orientation: upright;
+      letter-spacing: 2px; white-space: nowrap;
+      min-height: 112px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    @media print {
+      body { padding: 10px; }
+      .diagram { max-width: none; }
+    }
+    /* 宽度自适应：由脚本按视口宽度等比缩放，保证整棵树完整显示 */
+
+  </style>
+</head>
+<body>
+  <div class="tree-scroll">
+    <div class="diagram">
+      <p class="diagram-title">高校就业信息与去向分析平台功能结构图</p>
+      <div class="tree">
+        <ul>
+          <li>
+            <div class="node-root">高校就业信息与去向分析平台</div>
+            <ul>
+              <li>
+                <div class="node-module">首页</div>
+                <ul>
+                  <li><div class="node-leaf">数据亮点展示</div></li>
+                  <li><div class="node-leaf">核心指标卡</div></li>
+                  <li><div class="node-leaf">五年趋势图</div></li>
+                  <li><div class="node-leaf">去向构成图</div></li>
+                  <li><div class="node-leaf">热门行业榜</div></li>
+                  <li><div class="node-leaf">招聘速览</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node-module">就业去向</div>
+                <ul>
+                  <li><div class="node-leaf">去向构成饼图</div></li>
+                  <li><div class="node-leaf">落实率趋势</div></li>
+                  <li><div class="node-leaf">学院堆叠对比</div></li>
+                  <li><div class="node-leaf">国内升学排行</div></li>
+                  <li><div class="node-leaf">出国深造分布</div></li>
+                  <li><div class="node-leaf">核心洞察</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node-module">行业分布</div>
+                <ul>
+                  <li><div class="node-leaf">行业占比图</div></li>
+                  <li><div class="node-leaf">行业起薪榜</div></li>
+                  <li><div class="node-leaf">占比年度变化</div></li>
+                  <li><div class="node-leaf">核心洞察</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node-module">薪资水平</div>
+                <ul>
+                  <li><div class="node-leaf">薪资区间分布</div></li>
+                  <li><div class="node-leaf">学院起薪对比</div></li>
+                  <li><div class="node-leaf">五年薪资趋势</div></li>
+                  <li><div class="node-leaf">学历薪资差异</div></li>
+                  <li><div class="node-leaf">核心洞察</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node-module">地域流向</div>
+                <ul>
+                  <li><div class="node-leaf">省份流向榜</div></li>
+                  <li><div class="node-leaf">城市层级分布</div></li>
+                  <li><div class="node-leaf">本省留存趋势</div></li>
+                  <li><div class="node-leaf">核心洞察</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node-module">企业类型</div>
+                <ul>
+                  <li><div class="node-leaf">单位性质分布</div></li>
+                  <li><div class="node-leaf">企业规模分布</div></li>
+                  <li><div class="node-leaf">五百强占比</div></li>
+                  <li><div class="node-leaf">知名雇主展示</div></li>
+                  <li><div class="node-leaf">核心洞察</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node-module">招聘信息</div>
+                <ul>
+                  <li><div class="node-leaf">关键词搜索</div></li>
+                  <li><div class="node-leaf">多条件筛选</div></li>
+                  <li><div class="node-leaf">条件重置</div></li>
+                  <li><div class="node-leaf">结果计数提示</div></li>
+                  <li><div class="node-leaf">职位卡片列表</div></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    // 等比缩放：整棵树始终完整显示在视口内（无横向滚动条）
+    (function () {
+      const diagram = document.querySelector('.diagram');
+      function fit() {
+        diagram.style.zoom = 'normal';            // 先还原，获取自然宽度
+        const natural = diagram.scrollWidth;
+        const avail = document.documentElement.clientWidth;  // 以浏览器视口可用宽度为准
+        const scale = Math.min(1, avail / natural);
+        diagram.style.zoom = scale;               // zoom 会参与布局，无需补偿高度
+      }
+      window.addEventListener('resize', fit);
+      window.addEventListener('load', fit);
+      fit();
+    })();
+  </script>
+</body>
+</html>
