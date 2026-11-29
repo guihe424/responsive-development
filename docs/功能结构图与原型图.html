@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>功能结构图与原型图 · 高校就业信息与去向分析平台</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --accent: #0d9488;
+      --ink: #0f172a;
+      --sub: #475569;
+      --light: #94a3b8;
+      --line: #cbd5e1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 32px 16px 64px;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+
+    /* ===== 页头 ===== */
+    header.doc-head {
+      background: linear-gradient(135deg, #172554, #2563eb 60%, #3b82f6);
+      color: #fff;
+      border-radius: 16px;
+      padding: 34px 36px;
+      margin-bottom: 36px;
+    }
+    header.doc-head h1 { font-size: 26px; margin-bottom: 8px; }
+    header.doc-head p { color: rgba(255,255,255,.82); font-size: 14px; }
+    header.doc-head .tag {
+      display: inline-block; margin-top: 14px; padding: 4px 14px;
+      border-radius: 999px; background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3); font-size: 13px;
+    }
+
+    section { margin-bottom: 48px; }
+    h2.sec-title {
+      font-size: 20px;
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 6px;
+    }
+    h2.sec-title::before {
+      content: ""; width: 4px; height: 1.1em; border-radius: 2px; flex: none;
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+    }
+    .sec-desc { font-size: 13px; color: var(--light); margin: 0 0 20px 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 26px; box-shadow: 0 1px 3px rgba(15,23,42,.08);
+    }
+
+    /* =========================================================
+       第一部分：功能结构图（纯 CSS 树形图）
+       ========================================================= */
+    .tree { overflow-x: auto; padding-bottom: 6px; }
+    .tree ul { display: flex; justify-content: center; padding-top: 24px; position: relative; list-style: none; }
+    /* 父节点到子节点组的横线 + 竖线（连线用伪元素绘制） */
+    .tree li {
+      display: flex; flex-direction: column; align-items: center;
+      position: relative; padding: 24px 7px 0;
+    }
+    .tree li::before, .tree li::after {
+      content: ""; position: absolute; top: 0; right: 50%;
+      border-top: 2px solid var(--line); width: 50%; height: 24px;
+    }
+    .tree li::after { right: auto; left: 50%; border-left: 2px solid var(--line); }
+    .tree li:only-child::after, .tree li:only-child::before { display: none; }
+    .tree li:only-child { padding-top: 0; }
+    .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+    .tree li:last-child::before { border-right: 2px solid var(--line); border-radius: 0 6px 0 0; }
+    .tree li:first-child::after { border-radius: 6px 0 0 0; }
+    .tree ul ul::before {
+      content: ""; position: absolute; top: 0; left: 50%;
+      border-left: 2px solid var(--line); width: 0; height: 24px;
+    }
+    .node {
+      background: var(--card); border: 2px solid var(--primary);
+      color: var(--primary-dark); border-radius: 10px;
+      padding: 9px 16px; font-size: 14px; font-weight: 600;
+      white-space: nowrap; box-shadow: 0 2px 6px rgba(37,99,235,.12);
+    }
+    .node.root {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; border-color: transparent; font-size: 16px; padding: 12px 26px;
+    }
+    .node.module { border-color: var(--accent); color: #0f766e; background: #f0fdfa; }
+    .node.leaf {
+      border: 1px solid var(--line); border-top: 3px solid var(--primary);
+      color: var(--sub); font-weight: 400; font-size: 13px;
+      background: #f8fafc; padding: 7px 12px;
+    }
+    .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px; font-size: 13px; color: var(--sub); }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
+    /* 支撑层小节 */
+    .support-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-top: 20px;
+    }
+    .support-item {
+      border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px;
+      background: #f8fafc; font-size: 13px;
+    }
+    .support-item strong { display: block; color: var(--primary-dark); margin-bottom: 3px; font-size: 14px; }
+
+    /* =========================================================
+       第二部分：原型图（灰阶线框）
+       ========================================================= */
+    .proto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .proto-grid .full { grid-column: 1 / -1; }
+    .frame {
+      background: #fff; border: 2px solid #64748b; border-radius: 10px;
+      padding: 16px; box-shadow: 0 2px 8px rgba(15,23,42,.1);
+    }
+    .frame-title { font-weight: 700; font-size: 14px; margin-bottom: 12px; color: var(--ink); display: flex; justify-content: space-between; }
+    .frame-title em { font-style: normal; font-size: 12px; color: var(--light); font-weight: 400; }
+    .bar {
+      background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 5px;
+      text-align: center; font-size: 12px; color: #334155;
+      padding: 7px 6px; margin-bottom: 9px;
+    }
+    .bar.hero {
+      background: linear-gradient(135deg, #cbd5e1, #e2e8f0);
+      padding: 22px 10px; font-size: 13px; font-weight: 600;
+    }
+    .row { display: flex; gap: 9px; margin-bottom: 9px; }
+    .row > * { flex: 1; }
+    .box {
+      background: #f1f5f9; border: 1.5px dashed #94a3b8; border-radius: 6px;
+      min-height: 58px; display: grid; place-items: center;
+      font-size: 12px; color: #475569; text-align: center; padding: 6px;
+    }
+    .box.tall { min-height: 170px; }
+    .box.mid { min-height: 110px; }
+    .box.chart {
+      background:
+        repeating-linear-gradient(45deg, #f1f5f9, #f1f5f9 9px, #e2e8f0 9px, #e2e8f0 18px);
+    }
+    .nav-items { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .nav-items span {
+      background: #f8fafc; border: 1px solid #94a3b8; border-radius: 4px;
+      padding: 2px 9px; font-size: 11px; color: #334155;
+    }
+    .hamburger {
+      width: 22px; height: 15px; border-top: 2.5px solid #475569;
+      border-bottom: 2.5px solid #475569; position: relative; flex: none;
+    }
+    .hamburger::after {
+      content: ""; position: absolute; top: 4px; left: 0; right: 0;
+      border-top: 2.5px solid #475569;
+    }
+    .mobile-frame { max-width: 360px; margin: 0 auto; }
+    .frame-head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+    .frame-head-row .brand-line {
+      font-size: 13px; font-weight: 700; color: #334155;
+      background: #e2e8f0; border: 1px solid #94a3b8; border-radius: 5px; padding: 6px 14px;
+    }
+
+    @media (max-width: 760px) {
+      .proto-grid { grid-template-columns: 1fr; }
+      header.doc-head { padding: 24px 22px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .frame, .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-head">
+    <h1>高校就业信息与去向分析平台</h1>
+    <p>功能结构图 · 低保真原型图 —— 《响应式开发》课程开放性作业（命题五）</p>
+    <span class="tag">Vue3 + ECharts + Element Plus + Spring Boot</span>
+  </header>
+
+  <!-- ==================== 一、功能结构图 ==================== -->
+  <section>
+    <h2 class="sec-title">一、系统功能结构图</h2>
+    <p class="sec-desc">三级结构：系统 → 七大功能模块 → 具体功能点（横向树，可左右滚动）</p>
+    <div class="card">
+      <div class="tree">
+        <ul>
+          <li>
+            <div class="node root">高校就业信息与去向分析平台</div>
+            <ul>
+              <li>
+                <div class="node module">首页</div>
+                <ul>
+                  <li><div class="node leaf">数据亮点展示</div></li>
+                  <li><div class="node leaf">核心指标卡（含同比）</div></li>
+                  <li><div class="node leaf">五年趋势双轴图</div></li>
+                  <li><div class="node leaf">去向构成环形图</div></li>
+                  <li><div class="node leaf">热门行业 TOP6</div></li>
+                  <li><div class="node leaf">最新招聘速览</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node module">就业去向</div>
+                <ul>
+                  <li><div class="node leaf">去向构成饼图</div></li>
+                  <li><div class="node leaf">落实率趋势</div></li>
+                  <li><div class="node leaf">各学院堆叠对比</div></li>
+                  <li><div class="node leaf">国内升学排行</div></li>
+                  <li><div class="node leaf">出国深造分布</div></li>
+                  <li><div class="node leaf">核心洞察</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node module">行业分布</div>
+                <ul>
+                  <li><div class="node leaf">行业占比柱状图</div></li>
+                  <li><div class="node leaf">行业起薪 TOP8</div></li>
+                  <li><div class="node leaf">行业占比五年变化</div></li>
+                  <li><div class="node leaf">核心洞察</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node module">薪资水平</div>
+                <ul>
+                  <li><div class="node leaf">薪资区间分布</div></li>
+                  <li><div class="node leaf">学院起薪对比</div></li>
+                  <li><div class="node leaf">五年薪资趋势</div></li>
+                  <li><div class="node leaf">学历薪资差异</div></li>
+                  <li><div class="node leaf">核心洞察</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node module">地域流向</div>
+                <ul>
+                  <li><div class="node leaf">省份流向 TOP10</div></li>
+                  <li><div class="node leaf">城市层级饼图</div></li>
+                  <li><div class="node leaf">本省留存趋势</div></li>
+                  <li><div class="node leaf">核心洞察</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node module">企业类型</div>
+                <ul>
+                  <li><div class="node leaf">单位性质饼图</div></li>
+                  <li><div class="node leaf">企业规模分布</div></li>
+                  <li><div class="node leaf">500 强占比对比</div></li>
+                  <li><div class="node leaf">知名雇主展示</div></li>
+                  <li><div class="node leaf">核心洞察</div></li>
+                </ul>
+              </li>
+              <li>
+                <div class="node module">招聘信息</div>
+                <ul>
+                  <li><div class="node leaf">关键词搜索</div></li>
+                  <li><div class="node leaf">行业 / 城市 / 类型筛选</div></li>
+                  <li><div class="node leaf">条件重置</div></li>
+                  <li><div class="node leaf">结果计数与空状态</div></li>
+                  <li><div class="node leaf">职位卡片列表</div></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:linear-gradient(135deg,#1e40af,#2563eb)"></i>系统层</span>
+        <span><i class="dot" style="background:#f0fdfa;border:2px solid #0d9488"></i>功能模块层</span>
+        <span><i class="dot" style="background:#f8fafc;border:1px solid #cbd5e1;border-top:3px solid #2563eb"></i>功能点层</span>
+      </div>
+    </div>
+
+    <h2 class="sec-title" style="margin-top:28px">支撑层（非页面功能）</h2>
+    <p class="sec-desc">贯穿七个模块的公共能力</p>
+    <div class="support-grid">
+      <div class="support-item"><strong>全局筛选联动</strong>毕业年份 + 学院双维度，Pinia 共享状态，跨页面保持与联动刷新</div>
+      <div class="support-item"><strong>数据请求层</strong>Axios 统一实例，/api 代理转发，拦截器统一错误处理</div>
+      <div class="support-item"><strong>图表封装</strong>BaseChart 组件：option 监听、尺寸自适应、实例销毁防泄漏</div>
+      <div class="support-item"><strong>响应式布局</strong>1024 / 860 / 600 / 440px 四档断点，移动端汉堡导航</div>
+      <div class="support-item"><strong>后端 API</strong>Spring Boot 提供 15 个 REST 接口（指标 / 趋势 / 去向 / 行业 / 薪资 / 地域 / 企业 / 招聘）</div>
+      <div class="support-item"><strong>路由与懒加载</strong>Vue Router 七页面 SPA，视图按需拆包，标题同步</div>
+    </div>
+  </section>
+
+  <!-- ==================== 二、原型图 ==================== -->
+  <section>
+    <h2 class="sec-title">二、低保真原型图</h2>
+    <p class="sec-desc">灰阶线框：斜纹块表示图表区域，虚线框表示内容区 · 桌面端 3 类页面 + 移动端适配示意</p>
+
+    <div class="proto-grid">
+
+      <!-- P1 首页 -->
+      <div class="frame full">
+        <div class="frame-title">P1 首页 <em>桌面端 · 1280px</em></div>
+        <div class="bar nav-items">
+          <span><b>就</b> 就业洞察</span><span>首页</span><span>就业去向</span><span>行业分布</span>
+          <span>薪资水平</span><span>地域流向</span><span>企业类型</span><span>招聘信息</span>
+        </div>
+        <div class="bar hero">Hero 区：主标题 + 副标题 + [开始探索数据] [浏览招聘信息] + 数据亮点标签</div>
+        <div class="bar" style="width:56%">筛选栏：毕业年份 2025 届 ▾　＋　学院 全校 ▾　　（模拟数据提示）</div>
+        <div class="row">
+          <div class="box">指标卡<br>毕业生总数</div>
+          <div class="box">指标卡<br>去向落实率</div>
+          <div class="box">指标卡<br>平均起薪</div>
+          <div class="box">指标卡<br>深造率</div>
+        </div>
+        <div class="box chart tall" style="margin-bottom:9px">近五年总体趋势：落实率 + 平均起薪 双轴折线图</div>
+        <div class="row">
+          <div class="box chart tall">去向构成环形图</div>
+          <div class="box chart tall">热门行业 TOP6 条形图</div>
+        </div>
+        <div class="row">
+          <div class="box mid">招聘卡片（职名/薪资/公司/标签）</div>
+          <div class="box mid">招聘卡片</div>
+          <div class="box mid">招聘卡片</div>
+          <div class="box mid">招聘卡片</div>
+        </div>
+        <div class="bar">页脚：平台简介 ｜ 快速导航 ｜ 数据说明（模拟数据声明）</div>
+      </div>
+
+      <!-- P2-P5 分析页模板 -->
+      <div class="frame">
+        <div class="frame-title">P2-P5 分析页通用模板 <em>就业去向 / 行业分布 / 薪资水平 / 地域流向 / 企业类型</em></div>
+        <div class="bar">页面横幅：标题 + 副标题（如「薪资水平分析」）</div>
+        <div class="bar" style="width:56%">筛选栏（全局联动：年份 + 学院）</div>
+        <div class="row">
+          <div class="box">指标卡 ×4</div>
+        </div>
+        <div class="row">
+          <div class="box chart mid">主图表 A<br>（柱 / 饼 / 折线）</div>
+          <div class="box chart mid">主图表 B</div>
+        </div>
+        <div class="box chart tall" style="margin-bottom:9px">全宽主图表（堆叠对比 / 趋势折线）</div>
+        <div class="row">
+          <div class="box">核心洞察卡片 ×3</div>
+        </div>
+        <div class="bar">页脚（同首页）</div>
+      </div>
+
+      <!-- P6 招聘信息 -->
+      <div class="frame">
+        <div class="frame-title">P6 招聘信息 <em>桌面端</em></div>
+        <div class="bar">页面横幅：招聘信息 · 支持多条件筛选</div>
+        <div class="bar">🔍 搜索框（职位 / 公司）＋ 行业 ▾ ＋ 城市 ▾ ＋ 类型 ▾ ＋ [重置]</div>
+        <div class="bar" style="width:40%">共 N 条招聘信息</div>
+        <div class="row">
+          <div class="box tall">职位卡：名称 / 薪资区间 / 公司 / 城市行业学历标签 / 发布日期</div>
+          <div class="box tall">职位卡</div>
+        </div>
+        <div class="row">
+          <div class="box tall">职位卡</div>
+          <div class="box tall">职位卡</div>
+        </div>
+        <div class="bar">空状态提示（无匹配结果时）</div>
+      </div>
+
+      <!-- 移动端 -->
+      <div class="frame full">
+        <div class="frame-title">移动端适配示意 <em>≤ 860px · 汉堡导航 + 单栏堆叠</em></div>
+        <div class="proto-grid" style="gap:16px">
+          <div class="frame mobile-frame" style="box-shadow:none">
+            <div class="frame-head-row">
+              <span class="brand-line">就 就业洞察</span>
+              <span class="hamburger"></span>
+            </div>
+            <div class="box" style="min-height:44px;margin-bottom:9px">点击 ☰ → 抽屉式导航（7 个链接纵向展开）</div>
+            <div class="bar hero" style="padding:14px 8px">Hero 区（标题自动缩放）</div>
+            <div class="bar" style="width:100%">筛选器换行全宽</div>
+            <div class="row" style="flex-wrap:wrap">
+              <div class="box" style="flex:1 1 46%">指标卡</div>
+              <div class="box" style="flex:1 1 46%">指标卡</div>
+              <div class="box" style="flex:1 1 46%">指标卡</div>
+              <div class="box" style="flex:1 1 46%">指标卡</div>
+            </div>
+            <div class="box chart tall">图表全宽单栏堆叠</div>
+          </div>
+          <div class="frame mobile-frame" style="box-shadow:none">
+            <div class="frame-head-row">
+              <span class="brand-line">就 就业洞察</span>
+              <span class="hamburger"></span>
+            </div>
+            <div class="bar">招聘页：筛选工具栏纵向堆叠</div>
+            <div class="row" style="flex-wrap:wrap">
+              <div class="box" style="flex:1 1 100%">🔍 搜索框（全宽）</div>
+              <div class="box" style="flex:1 1 46%">行业 ▾</div>
+              <div class="box" style="flex:1 1 46%">城市 ▾</div>
+            </div>
+            <div class="box tall">招聘卡片单列</div>
+            <div class="box tall">招聘卡片</div>
+          </div>
+        </div>
+        <div class="legend" style="margin-top:14px">
+          <span><i class="dot" style="background:#f1f5f9;border:1.5px dashed #94a3b8"></i>内容占位区</span>
+          <span><i class="dot" style="background:repeating-linear-gradient(45deg,#f1f5f9,#f1f5f9 6px,#e2e8f0 6px,#e2e8f0 12px);border:1px solid #94a3b8"></i>图表区域</span>
+          <span><i class="dot" style="background:#e2e8f0;border:1px solid #94a3b8"></i>导航 / 横幅 / 页脚</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <p style="text-align:center;font-size:12px;color:#94a3b8">© 2026 高校就业信息与去向分析平台 · 响应式开发课程开放作业 · 数据均为教学演示模拟数据</p>
+</div>
+</body>
+</html>
